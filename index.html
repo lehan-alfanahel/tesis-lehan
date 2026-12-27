@@ -1,0 +1,2638 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="design-style" content="showroom">
+  <title>Ekosistem Digital Pembelajaran Guru — SD Muhammadiyah Pringsewu</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://unpkg.com/lucide@1.43.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces — Mobile Banking Clean Light */
+      --background: #f3f6fb;
+      --surface-container-low: #ffffff;
+      --surface-container: #e8eef7;
+      --surface-container-high: #dbe4f2;
+
+      /* Ink */
+      --on-surface: #0f172a;
+      --on-surface-variant: #475569;
+
+      /* Rules */
+      --outline: #cbd5e1;
+      --outline-variant: #e2e8f0;
+
+      /* Primary Deep Navy & Secondary Credible Orange */
+      --primary: #0f2a56;
+      --primary-mid: #173f7d;
+      --primary-light: #1e4e96;
+      --on-primary: #ffffff;
+      --primary-container: #e0eaf9;
+      --on-primary-container: #0f2a56;
+
+      --secondary: #ea580c;
+      --secondary-hover: #c2410c;
+      --on-secondary: #ffffff;
+      --secondary-container: #ffedd5;
+      --on-secondary-container: #9a3412;
+
+      --tertiary: #0f172a;
+      --error: #dc2626;
+      --on-error: #ffffff;
+      --error-container: #fee2e2;
+
+      /* Semantic */
+      --positive: #15803d;
+      --positive-container: #dcfce7;
+      --warning: #d97706;
+      --warning-container: #fef3c7;
+
+      /* Data series */
+      --data-1: #0f2a56;
+      --data-2: #ea580c;
+      --data-3: #15803d;
+      --data-4: #2563eb;
+      --data-context: #94a3b8;
+
+      /* Focus ring */
+      --focus: #ea580c;
+
+      /* Translucent Glass Surfaces on Navy */
+      --glass-bg: rgba(255, 255, 255, 0.14);
+      --glass-bg-soft: rgba(255, 255, 255, 0.10);
+      --glass-border: rgba(255, 255, 255, 0.18);
+
+      /* Typography — Inter requested */
+      --font-headline: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-body: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      --font-label: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+
+      /* Type scale */
+      --display-size: clamp(1.625rem, 1.25rem + 1.6vw, 2.35rem);
+      --headline-size: clamp(1.25rem, 1.08rem + 0.65vw, 1.625rem);
+      --subhead-size: clamp(1rem, 0.95rem + 0.25vw, 1.15rem);
+      --body-size: clamp(0.9375rem, 0.91rem + 0.15vw, 1rem);
+      --label-size: 0.75rem;
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.25rem;
+      --space-2xl: 3.5rem;
+
+      /* Shape */
+      --rounded: 9999px;
+      --rounded-md: 0.875rem;
+      --rounded-lg: 1.25rem;
+      --rounded-full: 9999px;
+
+      /* Elevation & Motion */
+      --shadow-card: 0 2px 10px rgba(15, 42, 86, 0.05);
+      --shadow-hover: 0 10px 26px rgba(15, 42, 86, 0.10);
+      --shadow-nav: 0 -4px 20px rgba(15, 42, 86, 0.08);
+      --shadow-header: 0 2px 14px rgba(15, 42, 86, 0.12);
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 400ms;
+
+      --header-h: 64px;
+      --bottom-nav-h: 72px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html {
+      scroll-behavior: smooth;
+      overflow-x: clip;
+    }
+    body {
+      margin: 0;
+      padding: 0;
+      overflow-x: clip;
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.58;
+      color: var(--on-surface);
+      background-color: var(--background);
+      -webkit-font-smoothing: antialiased;
+      padding-top: calc(var(--header-h) + var(--space-md));
+      padding-bottom: calc(var(--bottom-nav-h) + var(--space-xl));
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    /* Fixed Top Mobile-Banking Header */
+    .app-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: var(--header-h);
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 100%);
+      color: var(--on-primary);
+      z-index: 50;
+      box-shadow: var(--shadow-header);
+      display: flex;
+      align-items: center;
+      padding-inline: var(--space-md);
+    }
+
+    .header-inner {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .brand-block {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      min-width: 0;
+    }
+
+    .brand-emblem {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-weight: 800;
+      font-size: 1rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-text {
+      min-width: 0;
+    }
+
+    .brand-title {
+      font-size: 0.95rem;
+      font-weight: 700;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: var(--on-primary);
+    }
+
+    .brand-sub {
+      font-size: 0.72rem;
+      color: var(--primary-container);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0.92;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+      flex-shrink: 0;
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--rounded);
+      background: var(--glass-bg);
+      color: var(--on-primary);
+      font-size: var(--label-size);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: var(--rounded);
+      background: var(--secondary);
+      flex-shrink: 0;
+    }
+
+    .desktop-nav {
+      display: none;
+      align-items: center;
+      gap: var(--space-xs);
+    }
+
+    .desktop-nav-btn {
+      background: transparent;
+      border: 0;
+      color: var(--primary-container);
+      padding: 8px 14px;
+      border-radius: var(--rounded);
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      min-height: 44px;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .desktop-nav-btn:hover {
+      background: var(--glass-bg);
+      color: var(--on-primary);
+    }
+
+    .desktop-nav-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    @media (min-width: 900px) {
+      .desktop-nav {
+        display: flex;
+      }
+    }
+
+    /* Main Container */
+    .app-container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding-inline: var(--space-md);
+      display: grid;
+      gap: var(--space-xl);
+    }
+
+    .app-container * {
+      min-width: 0;
+    }
+
+    /* Mobile Banking Hero Account Card */
+    .banking-hero-card {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--primary-mid) 62%, var(--primary-light) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-hover);
+      position: relative;
+      overflow: hidden;
+      display: grid;
+      gap: var(--space-lg);
+    }
+
+    .banking-hero-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: var(--space-md);
+    }
+
+    .hero-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: var(--secondary);
+      color: var(--on-secondary);
+      font-size: var(--label-size);
+      font-weight: 700;
+      padding: 4px 12px;
+      border-radius: var(--rounded);
+      margin-bottom: var(--space-sm);
+    }
+
+    .hero-title {
+      font-family: var(--font-headline);
+      font-size: var(--display-size);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin: 0;
+      color: var(--on-primary);
+      max-width: 24ch;
+    }
+
+    .hero-lede {
+      margin: var(--space-sm) 0 0;
+      color: var(--primary-container);
+      font-size: 0.95rem;
+      max-width: 62ch;
+    }
+
+    .hero-balance-box {
+      background: var(--glass-bg-soft);
+      border: 1px solid var(--glass-border);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      min-width: 230px;
+      display: grid;
+      gap: 4px;
+    }
+
+    .hero-balance-label {
+      font-size: var(--label-size);
+      color: var(--primary-container);
+      font-weight: 600;
+    }
+
+    .hero-balance-val {
+      font-size: 2rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.1;
+      font-variant-numeric: tabular-nums;
+      color: var(--on-primary);
+    }
+
+    .hero-balance-sub {
+      font-size: 0.8rem;
+      color: var(--secondary-container);
+      font-weight: 600;
+    }
+
+    /* Quick Stats Strip inside Hero */
+    .hero-metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .hero-metric {
+      background: var(--glass-bg-soft);
+      border-radius: var(--rounded-md);
+      padding: 12px 14px;
+    }
+
+    .hero-metric-label {
+      font-size: var(--label-size);
+      color: var(--primary-container);
+      font-weight: 500;
+    }
+
+    .hero-metric-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--on-primary);
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    .hero-metric-note {
+      font-size: 0.72rem;
+      color: var(--primary-container);
+      opacity: 0.88;
+    }
+
+    /* Mobile Banking Quick Actions Row */
+    .quick-actions-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    @media (max-width: 640px) {
+      .quick-actions-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .quick-action-btn {
+      background: var(--surface-container-low);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md) var(--space-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+      gap: 8px;
+      cursor: pointer;
+      min-height: 84px;
+      box-shadow: var(--shadow-card);
+      transition: transform var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out);
+      color: var(--on-surface);
+    }
+
+    .quick-action-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .quick-action-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--primary-container);
+      color: var(--primary);
+      display: grid;
+      place-items: center;
+    }
+
+    .quick-action-icon.is-orange {
+      background: var(--secondary-container);
+      color: var(--secondary);
+    }
+
+    .quick-action-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      line-height: 1.25;
+    }
+
+    /* Section Headings */
+    .section-block {
+      display: grid;
+      gap: var(--space-md);
+      scroll-margin-top: calc(var(--header-h) + var(--space-md));
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: var(--space-sm);
+    }
+
+    .section-eyebrow {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      display: inline-block;
+      margin-bottom: 4px;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-size: var(--headline-size);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+      margin: 0;
+      color: var(--primary);
+    }
+
+    .section-desc {
+      margin: 4px 0 0;
+      color: var(--on-surface-variant);
+      max-width: 65ch;
+      font-size: 0.92rem;
+    }
+
+    /* Clean Banking Cards */
+    .card {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      box-shadow: var(--shadow-card);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .card-title {
+      font-size: var(--subhead-size);
+      font-weight: 700;
+      color: var(--primary);
+      margin: 0 0 6px;
+      letter-spacing: -0.01em;
+    }
+
+    .card-subtitle {
+      font-size: 0.85rem;
+      color: var(--on-surface-variant);
+      margin: 0 0 var(--space-md);
+    }
+
+    /* Interactive Visual Guide: 4 Components x 5 Practice Aspects */
+    .guide-split {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .guide-split {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .node-grid-title {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--on-surface-variant);
+      margin-bottom: var(--space-sm);
+    }
+
+    .component-nodes {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+      margin-bottom: var(--space-md);
+    }
+
+    @media (max-width: 520px) {
+      .component-nodes {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .eco-node-btn {
+      text-align: left;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      cursor: pointer;
+      min-height: 44px;
+      display: grid;
+      gap: 6px;
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+      color: var(--on-surface);
+    }
+
+    .eco-node-btn:hover {
+      background: var(--primary-container);
+      transform: translateY(-1px);
+    }
+
+    .eco-node-btn.is-selected {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--shadow-hover);
+    }
+
+    .eco-node-btn.is-selected .eco-node-meta {
+      color: var(--secondary-container);
+    }
+
+    .eco-node-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+
+    .eco-node-meta {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+      line-height: 1.35;
+    }
+
+    .aspect-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .aspect-pill-btn {
+      background: var(--surface-container);
+      color: var(--on-surface);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 10px 14px;
+      min-height: 44px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .aspect-pill-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .aspect-pill-btn.is-selected {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .inspector-panel {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-lg);
+      border-left: 4px solid var(--secondary);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .inspector-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 4px 10px;
+      border-radius: var(--rounded);
+      font-size: var(--label-size);
+      font-weight: 700;
+    }
+
+    .badge-navy {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .badge-orange {
+      background: var(--secondary-container);
+      color: var(--on-secondary-container);
+    }
+
+    .badge-green {
+      background: var(--positive-container);
+      color: var(--positive);
+    }
+
+    .badge-warn {
+      background: var(--warning-container);
+      color: var(--warning);
+    }
+
+    .badge-red {
+      background: var(--error-container);
+      color: var(--error);
+    }
+
+    .quote-box {
+      background: var(--surface-container-low);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+      font-size: 0.88rem;
+      color: var(--on-surface);
+    }
+
+    .quote-author {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-top: 6px;
+    }
+
+    /* Ecological Concentric SVG Guide (Bronfenbrenner + IPOO) */
+    .eco-svg-wrap {
+      display: grid;
+      grid-template-columns: 1fr 1.1fr;
+      gap: var(--space-lg);
+      align-items: center;
+    }
+
+    @media (max-width: 820px) {
+      .eco-svg-wrap {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .svg-box {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 290px;
+    }
+
+    .ring-interactive {
+      cursor: pointer;
+      transition: opacity var(--dur-short) var(--ease-out), transform var(--dur-short) var(--ease-out);
+    }
+
+    .ring-interactive:hover {
+      opacity: 0.92;
+    }
+
+    .ring-btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-sm);
+    }
+
+    .ring-pill {
+      padding: 8px 14px;
+      min-height: 44px;
+      border-radius: var(--rounded);
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .ring-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    /* Dashboard Grid */
+    .dash-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+    }
+
+    @media (max-width: 860px) {
+      .dash-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-md);
+    }
+
+    .filter-chip {
+      border: 1px solid var(--outline);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      border-radius: var(--rounded);
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-chip.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .chart-container {
+      position: relative;
+      width: 100%;
+      min-height: 290px;
+      height: 290px;
+    }
+
+    /* Data Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--rounded-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.86rem;
+      text-align: left;
+    }
+
+    th {
+      background: var(--surface-container);
+      color: var(--primary);
+      font-weight: 700;
+      font-size: var(--label-size);
+      padding: 12px 14px;
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-top: 1px solid var(--outline-variant);
+      vertical-align: top;
+    }
+
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* Class Practice Switcher */
+    .class-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--surface-container);
+      padding: 6px;
+      border-radius: var(--rounded-md);
+      margin-bottom: var(--space-md);
+    }
+
+    .class-tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--on-surface-variant);
+      padding: 10px 8px;
+      min-height: 44px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .class-tab-btn.is-active {
+      background: var(--surface-container-low);
+      color: var(--primary);
+      box-shadow: var(--shadow-card);
+    }
+
+    .class-detail-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .mini-aspect-card {
+      background: var(--background);
+      border-radius: var(--rounded-md);
+      padding: var(--space-md);
+      border: 1px solid var(--outline-variant);
+    }
+
+    .mini-aspect-label {
+      font-size: var(--label-size);
+      font-weight: 700;
+      color: var(--secondary);
+      margin-bottom: 4px;
+    }
+
+    .mini-aspect-body {
+      font-size: 0.85rem;
+      color: var(--on-surface);
+      margin: 0;
+    }
+
+    /* Interactive Scenario Calculator & Readiness Tracker */
+    .sim-layout {
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: var(--space-lg);
+      align-items: start;
+    }
+
+    @media (max-width: 860px) {
+      .sim-layout {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: var(--space-md);
+    }
+
+    .preset-btn {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 8px 14px;
+      min-height: 44px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .preset-btn.is-active {
+      background: var(--secondary);
+      color: var(--on-secondary);
+    }
+
+    .control-group {
+      display: grid;
+      gap: 6px;
+      padding-block: var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .control-label-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .control-label {
+      font-size: 0.86rem;
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .slider-number-row {
+      display: grid;
+      grid-template-columns: 1fr 86px;
+      gap: var(--space-sm);
+      align-items: end;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    input[type="number"] {
+      width: 100%;
+      height: 44px;
+      padding: 6px 10px;
+      border: 1px solid var(--outline);
+      border-radius: 10px;
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      text-align: right;
+    }
+
+    .sim-output-card {
+      background: linear-gradient(160deg, var(--primary) 0%, var(--primary-mid) 100%);
+      color: var(--on-primary);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .sim-score-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .sim-big-score {
+      font-size: 2.5rem;
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 12px;
+      background: var(--glass-border);
+      border-radius: var(--rounded);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: var(--secondary);
+      border-radius: var(--rounded);
+      transition: width var(--dur-short) var(--ease-out);
+    }
+
+    .sim-kpi-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-sm);
+    }
+
+    .sim-kpi {
+      background: var(--glass-bg-soft);
+      border-radius: 12px;
+      padding: 12px;
+    }
+
+    .sim-kpi-lbl {
+      font-size: 0.72rem;
+      color: var(--primary-container);
+    }
+
+    .sim-kpi-val {
+      font-size: 1.15rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      margin-top: 2px;
+    }
+
+    /* Checklist / Pelacak Tindak Lanjut */
+    .tracker-list {
+      display: grid;
+      gap: 10px;
+      margin-top: var(--space-sm);
+    }
+
+    .tracker-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      background: var(--background);
+      border: 1px solid var(--outline-variant);
+      border-radius: var(--rounded-md);
+      padding: 12px 14px;
+      cursor: pointer;
+      min-height: 44px;
+    }
+
+    .tracker-item input[type="checkbox"] {
+      width: 22px;
+      height: 22px;
+      margin-top: 2px;
+      accent-color: var(--secondary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .tracker-item.is-checked {
+      background: var(--primary-container);
+      border-color: var(--primary);
+    }
+
+    .tracker-title {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--on-surface);
+    }
+
+    .tracker-sub {
+      font-size: 0.78rem;
+      color: var(--on-surface-variant);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-top: var(--space-md);
+    }
+
+    .btn-primary {
+      background: var(--secondary);
+      color: var(--on-secondary);
+      border: 0;
+      border-radius: var(--rounded);
+      padding: 12px 20px;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--secondary-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface-container);
+      color: var(--primary);
+      border: 1px solid var(--outline);
+      border-radius: var(--rounded);
+      padding: 12px 18px;
+      min-height: 44px;
+      font-size: 0.86rem;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .inline-feedback {
+      font-size: 0.82rem;
+      font-weight: 600;
+      color: var(--positive);
+      margin-top: 8px;
+      min-height: 1.2em;
+    }
+
+    /* Footer */
+    .app-footer {
+      max-width: 1160px;
+      margin: var(--space-lg) auto 0;
+      padding: var(--space-lg) var(--space-md);
+      border-top: 1px solid var(--outline-variant);
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: var(--space-sm);
+      color: var(--on-surface-variant);
+      font-size: 0.84rem;
+    }
+
+    .footer-copy {
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    /* Fixed Bottom Navigation Menu (Mobile Banking Pattern) */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      height: var(--bottom-nav-h);
+      background: var(--surface-container-low);
+      border-top: 1px solid var(--outline-variant);
+      box-shadow: var(--shadow-nav);
+      z-index: 50;
+      display: flex;
+      justify-content: center;
+      padding-inline: var(--space-sm);
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 680px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 4px;
+      align-items: center;
+    }
+
+    .bottom-nav-item {
+      background: transparent;
+      border: 0;
+      color: var(--on-surface-variant);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-height: 54px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.72rem;
+      font-weight: 600;
+      position: relative;
+      transition: color var(--dur-micro) var(--ease-out), background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .bottom-nav-item:hover {
+      background: var(--background);
+      color: var(--primary);
+    }
+
+    .bottom-nav-item.is-active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .bottom-nav-item.is-active::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      width: 28px;
+      height: 3px;
+      border-radius: var(--rounded);
+      background: var(--secondary);
+    }
+
+    @media (max-width: 640px) {
+      .app-container {
+        padding-inline: var(--space-sm);
+        gap: var(--space-lg);
+      }
+      .card {
+        padding: var(--space-md);
+      }
+      .banking-hero-card {
+        padding: var(--space-md);
+      }
+      .status-pill {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Fixed Header -->
+  <header class="app-header" role="banner">
+    <div class="header-inner">
+      <div class="brand-block">
+        <div class="brand-emblem" aria-hidden="true">ED</div>
+        <div class="brand-text">
+          <div class="brand-title">Ekosistem Digital SD</div>
+          <div class="brand-sub">Studi Kasus SD Muhammadiyah Pringsewu</div>
+        </div>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Navigasi utama">
+        <button type="button" class="desktop-nav-btn is-active" data-nav="beranda" onclick="navigateToSection('beranda')">Ringkasan</button>
+        <button type="button" class="desktop-nav-btn" data-nav="panduan" onclick="navigateToSection('panduan')">Panduan Visual</button>
+        <button type="button" class="desktop-nav-btn" data-nav="dasbor" onclick="navigateToSection('dasbor')">Dasbor Data</button>
+        <button type="button" class="desktop-nav-btn" data-nav="simulasi" onclick="navigateToSection('simulasi')">Kalkulator &amp; Pelacak</button>
+      </nav>
+
+      <div class="header-actions">
+        <div class="status-pill" title="Tesis Magister Administrasi Pendidikan UMPRI 2026">
+          <span class="status-dot" aria-hidden="true"></span>
+          <span>TP 2026/2027</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content Flow -->
+  <main class="app-container">
+
+    <!-- 1. HERO / EXECUTIVE BANKING SUMMARY -->
+    <section id="beranda" class="section-block" aria-labelledby="hero-heading">
+      <div class="banking-hero-card">
+        <div class="banking-hero-top">
+          <div>
+            <span class="hero-eyebrow">Portal Riset Interaktif • Tesis Administrasi Pendidikan 2026</span>
+            <h1 id="hero-heading" class="hero-title">Ekosistem Digital Pembelajaran Guru di Sekolah Dasar</h1>
+            <p class="hero-lede">
+              Kajian studi kasus tunggal di <strong>SD Muhammadiyah Pringsewu</strong> (NPSN 10805114, Akreditasi A): menelusuri keterhubungan infrastruktur, sumber media, praktik guru kelas IV–VI, dan dukungan sekolah melalui 5 aspek pembelajaran.
+            </p>
+          </div>
+          <div class="hero-balance-box">
+            <span class="hero-balance-label">Kesiapan Perangkat Digital Sekolah</span>
+            <span class="hero-balance-val">86 / 98 Unit</span>
+            <span class="hero-balance-sub">87,8% kondisi baik • 12 unit butuh perbaikan</span>
+          </div>
+        </div>
+
+        <div class="hero-metrics-grid">
+          <div class="hero-metric">
+            <div class="hero-metric-label">Total Murid &amp; Rombel</div>
+            <div class="hero-metric-value">779 Murid</div>
+            <div class="hero-metric-note">32 rombel (Kelas IV–VI: 351 murid)</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label">Pendidik &amp; Tendik</div>
+            <div class="hero-metric-value">49 Guru</div>
+            <div class="hero-metric-note">46 S1, 2 S2, 1 SM • +18 Tendik</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label">Konektivitas Sekolah</div>
+            <div class="hero-metric-value">~500 Mbps</div>
+            <div class="hero-metric-note">18 unit jaringan Ruijie aktif</div>
+          </div>
+          <div class="hero-metric">
+            <div class="hero-metric-label">Platform Teridentifikasi</div>
+            <div class="hero-metric-value">9 Platform</div>
+            <div class="hero-metric-note">Ruang Murid, YouTube, Kahoot, dll.</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Banking Quick Menu -->
+      <div class="quick-actions-grid" aria-label="Pintasan menu cepat">
+        <button type="button" class="quick-action-btn" onclick="navigateToSection('panduan')">
+          <span class="quick-action-icon"><i data-lucide="layers" aria-hidden="true"></i></span>
+          <span class="quick-action-label">Panduan 4 Komponen</span>
+        </button>
+        <button type="button" class="quick-action-btn" onclick="navigateToSection('dasbor')">
+          <span class="quick-action-icon is-orange"><i data-lucide="bar-chart-3" aria-hidden="true"></i></span>
+          <span class="quick-action-label">Dasbor Aset &amp; Pola</span>
+        </button>
+        <button type="button" class="quick-action-btn" onclick="navigateToSection('triangulasi-card')">
+          <span class="quick-action-icon"><i data-lucide="shield-check" aria-hidden="true"></i></span>
+          <span class="quick-action-label">Matriks Triangulasi</span>
+        </button>
+        <button type="button" class="quick-action-btn" onclick="navigateToSection('simulasi')">
+          <span class="quick-action-icon is-orange"><i data-lucide="sliders-horizontal" aria-hidden="true"></i></span>
+          <span class="quick-action-label">Kalkulator Skenario</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- 2. PANDUAN VISUAL INTERAKTIF -->
+    <section id="panduan" class="section-block" aria-labelledby="panduan-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Panduan Visual Interaktif</span>
+          <h2 id="panduan-heading" class="section-title">Ketersediaan perangkat tidak otomatis menghasilkan integrasi pembelajaran yang merata</h2>
+          <p class="section-desc">
+            Klik komponen ekosistem (kiri atas) atau lima aspek praktik pembelajaran (kiri bawah) untuk membedah temuan lapangan, kutipan informan, dan titik kesenjangan antara sarana dan kelas.
+          </p>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="guide-split">
+          <div>
+            <div class="node-grid-title">4 Komponen Ekosistem Digital (Adaptasi OECD 2023 &amp; UNESCO 2023)</div>
+            <div class="component-nodes" role="group" aria-label="Pilih komponen ekosistem">
+              <button type="button" class="eco-node-btn is-selected" data-guide="comp-infra" onclick="selectGuideNode('comp-infra')">
+                <span class="eco-node-head">
+                  <span>1. Infrastruktur &amp; Perangkat</span>
+                  <i data-lucide="laptop" aria-hidden="true"></i>
+                </span>
+                <span class="eco-node-meta">98 unit (86 baik, 12 rusak), Wi-Fi 500 Mbps, 4 PID, 6 Smart TV</span>
+              </button>
+
+              <button type="button" class="eco-node-btn" data-guide="comp-media" onclick="selectGuideNode('comp-media')">
+                <span class="eco-node-head">
+                  <span>2. Sumber &amp; Media Digital</span>
+                  <i data-lucide="play-circle" aria-hidden="true"></i>
+                </span>
+                <span class="eco-node-meta">Ruang Murid, YouTube, Canva, PPT, Kahoot, Quizizz, Wayground</span>
+              </button>
+
+              <button type="button" class="eco-node-btn" data-guide="comp-guru" onclick="selectGuideNode('comp-guru')">
+                <span class="eco-node-head">
+                  <span>3. Guru Pengguna Teknologi</span>
+                  <i data-lucide="users" aria-hidden="true"></i>
+                </span>
+                <span class="eco-node-meta">Praktik berbeda di Kelas IV (G4), Kelas V (G5), Kelas VI (G6)</span>
+              </button>
+
+              <button type="button" class="eco-node-btn" data-guide="comp-dukungan" onclick="selectGuideNode('comp-dukungan')">
+                <span class="eco-node-head">
+                  <span>4. Dukungan Sekolah</span>
+                  <i data-lucide="building-2" aria-hidden="true"></i>
+                </span>
+                <span class="eco-node-meta">Arahan KS, bantuan awal teknis, jadwal lab TIK, rencana rawat</span>
+              </button>
+            </div>
+
+            <div class="node-grid-title">5 Aspek Praktik Pembelajaran Guru (Ruang Empiris Kelas IV, V, VI)</div>
+            <div class="aspect-pills" role="group" aria-label="Pilih aspek praktik pembelajaran">
+              <button type="button" class="aspect-pill-btn" data-guide="asp-rencana" onclick="selectGuideNode('asp-rencana')">1. Perencanaan</button>
+              <button type="button" class="aspect-pill-btn" data-guide="asp-media" onclick="selectGuideNode('asp-media')">2. Sumber &amp; Media</button>
+              <button type="button" class="aspect-pill-btn" data-guide="asp-laksana" onclick="selectGuideNode('asp-laksana')">3. Pelaksanaan</button>
+              <button type="button" class="aspect-pill-btn" data-guide="asp-interaksi" onclick="selectGuideNode('asp-interaksi')">4. Interaksi Guru–Murid</button>
+              <button type="button" class="aspect-pill-btn" data-guide="asp-asesmen" onclick="selectGuideNode('asp-asesmen')">5. Asesmen Digital</button>
+            </div>
+          </div>
+
+          <!-- Detail Inspector Panel -->
+          <div id="guide-inspector" class="inspector-panel" aria-live="polite">
+            <!-- Populated via JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Ecological Perspective SVG Guide -->
+      <div class="card">
+        <h3 class="card-title">Lensa Ekosistemik Bronfenbrenner &amp; Siklus Input–Proses–Output–Dampak</h3>
+        <p class="card-subtitle">
+          Teknologi di kelas (Mikrosistem) bergantung pada koordinasi antarwarga sekolah (Mesosistem), pengelolaan aset &amp; jadwal lab (Eksosistem), serta visi Islami &amp; kebijakan Kurikulum Merdeka (Makrosistem). Pilih lapisan untuk melihat buktinya.
+        </p>
+
+        <div class="eco-svg-wrap">
+          <div class="svg-box">
+            <svg viewBox="0 0 360 360" width="320" height="320" role="img" aria-label="Diagram Lapisan Ekosistemik Pembelajaran Digital">
+              <g id="ring-makro" class="ring-interactive" onclick="selectEcoRing('makro')">
+                <circle cx="180" cy="180" r="168" fill="var(--surface-container)" stroke="var(--primary)" stroke-width="2" />
+                <text x="180" y="34" text-anchor="middle" fill="var(--primary)" font-family="Inter, sans-serif" font-size="12" font-weight="700">MAKROSISTEM</text>
+              </g>
+              <g id="ring-ekso" class="ring-interactive" onclick="selectEcoRing('ekso')">
+                <circle cx="180" cy="180" r="128" fill="var(--surface-container-high)" stroke="var(--primary-mid)" stroke-width="2" />
+                <text x="180" y="74" text-anchor="middle" fill="var(--primary)" font-family="Inter, sans-serif" font-size="12" font-weight="700">EKSOSISTEM</text>
+              </g>
+              <g id="ring-meso" class="ring-interactive" onclick="selectEcoRing('meso')">
+                <circle cx="180" cy="180" r="88" fill="var(--secondary-container)" stroke="var(--secondary)" stroke-width="2" />
+                <text x="180" y="114" text-anchor="middle" fill="var(--on-secondary-container)" font-family="Inter, sans-serif" font-size="12" font-weight="700">MESOSISTEM</text>
+              </g>
+              <g id="ring-mikro" class="ring-interactive" onclick="selectEcoRing('mikro')">
+                <circle cx="180" cy="180" r="48" fill="var(--primary)" stroke="var(--on-primary)" stroke-width="2.5" />
+                <text x="180" y="177" text-anchor="middle" fill="var(--on-primary)" font-family="Inter, sans-serif" font-size="12" font-weight="800">MIKRO</text>
+                <text x="180" y="193" text-anchor="middle" fill="var(--secondary-container)" font-family="Inter, sans-serif" font-size="10" font-weight="600">Kelas IV–VI</text>
+              </g>
+            </svg>
+          </div>
+
+          <div>
+            <div class="ring-btn-row" role="group" aria-label="Pilih lapisan ekosistemik">
+              <button type="button" class="ring-pill is-active" data-ring="mikro" onclick="selectEcoRing('mikro')">Mikrosistem</button>
+              <button type="button" class="ring-pill" data-ring="meso" onclick="selectEcoRing('meso')">Mesosistem</button>
+              <button type="button" class="ring-pill" data-ring="ekso" onclick="selectEcoRing('ekso')">Eksosistem</button>
+              <button type="button" class="ring-pill" data-ring="makro" onclick="selectEcoRing('makro')">Makrosistem</button>
+            </div>
+            <div id="eco-ring-detail" class="inspector-panel" aria-live="polite">
+              <!-- Populated via JS -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. DASBOR STATISTIK & POLA PENTING -->
+    <section id="dasbor" class="section-block" aria-labelledby="dasbor-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Dasbor Eksplorasi Data Empiris</span>
+          <h2 id="dasbor-heading" class="section-title">Sebanyak 10 dari 12 unit perangkat rusak adalah LCD Proyektor yang krusial di kelas</h2>
+          <p class="section-desc">
+            Jelajahi distribusi inventaris 98 perangkat digital, sebaran 779 murid pada 32 rombel, perbandingan praktik guru kelas IV–VI, serta status triangulasi bukti lapangan.
+          </p>
+        </div>
+      </div>
+
+      <div class="dash-grid">
+        <!-- Chart 1: Inventaris 98 Perangkat -->
+        <div class="card">
+          <h3 class="card-title">Inventaris 98 Perangkat Digital (TP 2026/2027)</h3>
+          <p class="card-subtitle">Filter status kelayakan untuk melihat titik kerentanan fasilitas kelas (Sumber: Tabel 4.4 Tesis).</p>
+          <div class="filter-bar" role="group" aria-label="Filter status perangkat">
+            <button type="button" class="filter-chip is-active" data-devfilter="all" onclick="setDeviceFilter('all')">Semua (98)</button>
+            <button type="button" class="filter-chip" data-devfilter="good" onclick="setDeviceFilter('good')">Kondisi Baik (86)</button>
+            <button type="button" class="filter-chip" data-devfilter="issue" onclick="setDeviceFilter('issue')">Rusak Ringan &amp; Berat (12)</button>
+          </div>
+          <div class="chart-container">
+            <canvas id="devicesChart" aria-label="Grafik inventaris perangkat digital"></canvas>
+          </div>
+        </div>
+
+        <!-- Chart 2: Sebaran Murid & Fokus Penelitian -->
+        <div class="card">
+          <h3 class="card-title">Sebaran 779 Murid &amp; 32 Rombel per Tingkat Kelas</h3>
+          <p class="card-subtitle">Kelas IV–VI (berwarna oranye) adalah fokus kajian Fase B akhir &amp; Fase C Kurikulum Merdeka.</p>
+          <div class="filter-bar" role="group" aria-label="Tampilan grafik murid">
+            <button type="button" class="filter-chip is-active" data-stuview="students" onclick="setStudentView('students')">Jumlah Murid (779)</button>
+            <button type="button" class="filter-chip" data-stuview="rombel" onclick="setStudentView('rombel')">Rombongan Belajar (32)</button>
+          </div>
+          <div class="chart-container">
+            <canvas id="studentsChart" aria-label="Grafik jumlah murid dan rombel"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <!-- Perbandingan Praktik Kelas IV, V, VI -->
+      <div class="card">
+        <h3 class="card-title">Pola Pemanfaatan Teknologi per Kelas (G4, G5, dan G6)</h3>
+        <p class="card-subtitle">Setiap kelas memiliki konfigurasi perangkat, alasan pemilihan media, serta kendala akses yang berbeda.</p>
+
+        <div class="class-tabs" role="tablist" aria-label="Pilih tingkat kelas">
+          <button type="button" class="class-tab-btn is-active" data-cls="g4" onclick="selectClassTab('g4')">Kelas IV (G4 • Fase B)</button>
+          <button type="button" class="class-tab-btn" data-cls="g5" onclick="selectClassTab('g5')">Kelas V (G5 • Fase C)</button>
+          <button type="button" class="class-tab-btn" data-cls="g6" onclick="selectClassTab('g6')">Kelas VI (G6 • Fase C)</button>
+        </div>
+
+        <div id="class-practice-view" aria-live="polite">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+
+      <!-- Matriks Triangulasi Teknik -->
+      <div id="triangulasi-card" class="card">
+        <h3 class="card-title">Matriks Triangulasi Teknik (Wawancara, Observasi, Dokumentasi)</h3>
+        <p class="card-subtitle">Pemeriksaan silang bukti lapangan menunjukkan aspek yang sudah terdukung kuat dan yang masih belum cukup terverifikasi.</p>
+
+        <div class="filter-bar" role="group" aria-label="Filter status triangulasi">
+          <button type="button" class="filter-chip is-active" data-trifilter="all" onclick="filterTriangulation('all')">Semua Fokus (5)</button>
+          <button type="button" class="filter-chip" data-trifilter="terdukung" onclick="filterTriangulation('terdukung')">Terdukung</button>
+          <button type="button" class="filter-chip" data-trifilter="catatan" onclick="filterTriangulation('catatan')">Terbatas / Verifikasi Lanjut</button>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Fokus Kajian</th>
+                <th>Wawancara</th>
+                <th>Observasi</th>
+                <th>Dokumentasi</th>
+                <th>Status Bukti</th>
+              </tr>
+            </thead>
+            <tbody id="triangulation-tbody">
+              <!-- Populated via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. KALKULATOR & PELACAK SKENARIO -->
+    <section id="simulasi" class="section-block" aria-labelledby="simulasi-heading">
+      <div class="section-header">
+        <div>
+          <span class="section-eyebrow">Kalkulator &amp; Pelacak Interaktif</span>
+          <h2 id="simulasi-heading" class="section-title">Uji Skenario Penguatan Ekosistem &amp; Lacak Tindak Lanjut Sekolah</h2>
+          <p class="section-desc">
+            Simulasikan dampak perbaikan 10 proyektor rusak, pemerataan Smart TV/PID untuk 32 rombel, kestabilan Wi-Fi lantai 3, serta integrasi 5 aspek pembelajaran guru. Perubahan pelacak otomatis tersimpan di sesi Anda.
+          </p>
+        </div>
+      </div>
+
+      <div class="sim-layout">
+        <!-- Controls & Presets -->
+        <div class="card">
+          <h3 class="card-title">Parameter Uji Skenario Kebijakan Sarpras &amp; Guru</h3>
+          <p class="card-subtitle">Pilih skenario acuan atau geser parameter di bawah untuk melihat perubahan rasio kesiapan kelas.</p>
+
+          <div class="preset-row" role="group" aria-label="Skenario acuan">
+            <button type="button" class="preset-btn is-active" data-preset="baseline" onclick="applyScenarioPreset('baseline')">Kondisi Awal (Baseline)</button>
+            <button type="button" class="preset-btn" data-preset="repair" onclick="applyScenarioPreset('repair')">Perbaikan 10 Proyektor</button>
+            <button type="button" class="preset-btn" data-preset="highclass" onclick="applyScenarioPreset('highclass')">Pemerataan Kelas Tinggi</button>
+            <button type="button" class="preset-btn" data-preset="optimal" onclick="applyScenarioPreset('optimal')">Ekosistem Terpadu 100%</button>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-repair-proj">Perbaikan LCD Proyektor Rusak (dari 4 RR + 6 RB)</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-repair-proj" min="0" max="10" step="1" value="0" oninput="syncProjFromSlider(this.value)">
+              <input type="number" id="input-repair-proj" min="0" max="10" step="1" value="0" oninput="syncProjFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-add-display">Penambahan Smart TV / PID Baru untuk Rombel</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-add-display" min="0" max="16" step="1" value="0" oninput="syncDisplayFromSlider(this.value)">
+              <input type="number" id="input-add-display" min="0" max="16" step="1" value="0" oninput="syncDisplayFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-wifi-reach">Kestabilan Jangkauan Wi-Fi Ruang Kelas &amp; Lantai 3 (%)</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-wifi-reach" min="50" max="100" step="5" value="65" oninput="syncWifiFromSlider(this.value)">
+              <input type="number" id="input-wifi-reach" min="50" max="100" step="5" value="65" oninput="syncWifiFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="control-group">
+            <div class="control-label-row">
+              <label class="control-label" for="input-aspect-sync">Konsistensi Siklus 5 Aspek Praktik Guru (%)</label>
+            </div>
+            <div class="slider-number-row">
+              <input type="range" id="slider-aspect-sync" min="40" max="100" step="5" value="60" oninput="syncAspectFromSlider(this.value)">
+              <input type="number" id="input-aspect-sync" min="40" max="100" step="5" value="60" oninput="syncAspectFromNumber(this.value)">
+            </div>
+          </div>
+        </div>
+
+        <!-- Live Computed Output -->
+        <div class="sim-output-card" aria-live="polite">
+          <div class="sim-score-row">
+            <div>
+              <div class="hero-balance-label">Indeks Kesiapan Ekosistem Simulasi</div>
+              <div id="sim-readiness-score" class="sim-big-score">74%</div>
+            </div>
+            <span id="sim-tier-badge" class="badge badge-orange">Fondasi Terbentuk</span>
+          </div>
+
+          <div class="progress-track" aria-hidden="true">
+            <div id="sim-progress-fill" class="progress-fill" style="width: 74%;"></div>
+          </div>
+
+          <div class="sim-kpi-list">
+            <div class="sim-kpi">
+              <div class="sim-kpi-lbl">Perangkat Layak Pakai</div>
+              <div id="sim-kpi-good" class="sim-kpi-val">86 / 98 (87,8%)</div>
+            </div>
+            <div class="sim-kpi">
+              <div class="sim-kpi-lbl">Rasio Layar Penampil / 32 Rombel</div>
+              <div id="sim-kpi-display" class="sim-kpi-val">23 / 32 (71,9%)</div>
+            </div>
+            <div class="sim-kpi">
+              <div class="sim-kpi-lbl">Proyektor Kondisi Baik</div>
+              <div id="sim-kpi-proj" class="sim-kpi-val">13 / 23 unit</div>
+            </div>
+            <div class="sim-kpi">
+              <div class="sim-kpi-lbl">Kekosongan Akses Layar</div>
+              <div id="sim-kpi-gap" class="sim-kpi-val">9 rombel bergantian</div>
+            </div>
+          </div>
+
+          <div class="quote-box" style="color: var(--on-surface);">
+            <strong>Rekomendasi Sistem:</strong>
+            <span id="sim-recommendation">Prioritaskan perbaikan 4 proyektor rusak ringan dan 6 rusak berat terlebih dahulu sebelum pengadaan unit baru, serta perluas akses poin ke lantai 3.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pelacak Tindak Lanjut Tata Kelola Sekolah -->
+      <div class="card">
+        <h3 class="card-title">Pelacak Implementasi Rekomendasi Tesis (Simpan Otomatis)</h3>
+        <p class="card-subtitle">
+          Tandai agenda penguatan ekosistem digital SD Muhammadiyah Pringsewu berdasarkan temuan Bab IV &amp; Bab V untuk memantau progres tindak lanjut.
+        </p>
+
+        <div id="tracker-summary-row" class="inspector-badge-row">
+          <span id="tracker-count-badge" class="badge badge-navy">0 / 6 Agenda Selesai</span>
+          <span id="tracker-status-badge" class="badge badge-orange">Belum Dimulai</span>
+        </div>
+
+        <div id="tracker-list" class="tracker-list">
+          <!-- Populated via JS -->
+        </div>
+
+        <div class="btn-row">
+          <button type="button" class="btn-primary" onclick="exportSummaryCsv()">
+            <i data-lucide="download" aria-hidden="true"></i>
+            <span>Ekspor Ringkasan Skenario (CSV)</span>
+          </button>
+          <button type="button" class="btn-secondary" id="btn-reset-tracker" onclick="resetTrackerAndSim(this)">
+            <i data-lucide="rotate-ccw" aria-hidden="true"></i>
+            <span>Atur Ulang Simulasi &amp; Pelacak</span>
+          </button>
+        </div>
+        <div id="action-feedback" class="inline-feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="app-footer" role="contentinfo">
+    <div class="footer-copy">Copyright &copy; 2026 - Solehan 2025408408085</div>
+    <div>Sumber: Tesis Magister Administrasi Pendidikan UMPRI Lampung (2026) • SD Muhammadiyah Pringsewu</div>
+  </footer>
+
+  <!-- Fixed Mobile-Banking Bottom Navigation Menu -->
+  <nav class="bottom-nav" aria-label="Menu navigasi bawah">
+    <div class="bottom-nav-inner">
+      <button type="button" class="bottom-nav-item is-active" data-nav="beranda" onclick="navigateToSection('beranda')">
+        <i data-lucide="home" aria-hidden="true"></i>
+        <span>Beranda</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="panduan" onclick="navigateToSection('panduan')">
+        <i data-lucide="compass" aria-hidden="true"></i>
+        <span>Panduan</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="dasbor" onclick="navigateToSection('dasbor')">
+        <i data-lucide="pie-chart" aria-hidden="true"></i>
+        <span>Dasbor</span>
+      </button>
+      <button type="button" class="bottom-nav-item" data-nav="simulasi" onclick="navigateToSection('simulasi')">
+        <i data-lucide="calculator" aria-hidden="true"></i>
+        <span>Simulasi</span>
+      </button>
+    </div>
+  </nav>
+
+  <api-shim></api-shim>
+  <script>
+    /* ===== 1. DATA GROUNDED IN THESIS ===== */
+    const GUIDE_DATA = {
+      'comp-infra': {
+        category: `Komponen 1 • Prasyarat Akses`,
+        status: `Terdukung dengan Catatan`,
+        statusClass: `badge-warn`,
+        title: `Infrastruktur dan Perangkat Digital Sekolah`,
+        summary: `Sekolah memiliki 98 perangkat elektronik, komputer, dan multimedia (86 baik, 6 rusak ringan, 6 rusak berat) serta Wi-Fi berkecepatan sekitar 500 Mbps dengan 18 titik jaringan Ruijie. Namun, ketersediaan pada tingkat kelas belum merata: baru ada 4 PID dan 6 Smart TV untuk 32 rombel, serta 10 dari 23 LCD proyektor dalam kondisi rusak.`,
+        quote: `Perangkat digital tersedia berupa laptop, LCD proyektor, Smart TV, Smart Board, dan sound system. Kondisi perangkat 90% baik, namun ada beberapa yang rusak ringan dan berat. Lab komputer diatur sesuai jadwal TIK.`,
+        author: `Githa Widya Pramita, S.Si., Gr. (Kepala Sekolah • KS)`,
+        note: `Temuan lapangan G4 mencatat sinyal Wi-Fi melemah di kelas lantai 3 dan peminjaman proyektor masih bergantian; G6 mencatat keterbatasan waktu lab dan Smart TV belum merata di semua kelas.`
+      },
+      'comp-media': {
+        category: `Komponen 2 • Bahan & Sarana Belajar`,
+        status: `Terdukung`,
+        statusClass: `badge-green`,
+        title: `Sumber dan Media Digital Pembelajaran`,
+        summary: `Terdapat 9 sumber/platform digital yang teridentifikasi dalam wawancara, observasi, dan dokumentasi: Ruang Murid, YouTube, Canva, PowerPoint, Kahoot, Quizizz, Wordwall, Wayground, dan Google Form. Pemilihan media tidak seragam melainkan mengikuti materi, tujuan belajar, dan akses gratis bagi murid.`,
+        quote: `Saya menyesuaikannya dengan tujuan pembelajaran dan karakteristik murid kelas IV yang cenderung menyukai visual serta aktivitas interaktif, menggunakan bahasa yang mudah dipahami dan aman diakses.`,
+        author: `Resa Nur Amelia, S.Pd. (Guru Kelas IV • G4)`,
+        note: `Dokumentasi sekolah membuktikan keberadaan Ruang Murid dan slide PowerPoint; observasi langsung menangkap penayangan YouTube (Kelas IV & VI), Kahoot (Kelas IV), serta Google Form (Kelas VI).`
+      },
+      'comp-guru': {
+        category: `Komponen 3 • Agen Pedagogis`,
+        status: `Bervariasi Antarkelas`,
+        statusClass: `badge-navy`,
+        title: `Guru dalam Penggunaan Teknologi Digital`,
+        summary: `Dari 49 guru (35 tetap yayasan, 14 honorer; 46 berpendidikan S1, 2 S2, 1 SM), penelitian menelaah 3 guru kelas tinggi (G4, G5, G6). Teknologi digunakan sebagai alat bantu pedagogis guru, bukan pengganti peran guru di kelas, dengan intensitas berbeda sesuai kebutuhan materi.`,
+        quote: `Menggunakan teknologi digital sebagai alat bantu interaksi, bukan menggantikan peran guru di depan kelas.`,
+        author: `Peni Handayani, S.Pd. (Guru Kelas V • G5)`,
+        note: `G4 mengombinasikan perangkat pribadi (laptop & smartphone) dan proyektor sekolah; G5 memakai laptop & proyektor untuk materi IPAS; G6 memakai Smart TV, YouTube, Wayground, dan Google Form secara selektif.`
+      },
+      'comp-dukungan': {
+        category: `Komponen 4 • Tata Kelola Sekolah`,
+        status: `Perlu Penguatan Dokumentasi`,
+        statusClass: `badge-orange`,
+        title: `Dukungan Sekolah terhadap Pembelajaran Digital`,
+        summary: `Dukungan meliputi arahan kepala sekolah agar teknologi dipakai efektif, efisien, dan bijak; pendampingan teknis awal pengaktifan alat oleh petugas; pengaturan Lab Komputer di luar jam TIK; berbagi praktik baik antarguru; serta jadwal perawatan berkala Senin, Selasa, dan Sabtu.`,
+        quote: `Terkendala dengan alat yang sudah mulai rusak di beberapa kelas, yang harus ada pemberitahuan lagi, pengecekan di kelas-kelas, dan melakukan perawatan secara berkala atau penggantian alat yang baru.`,
+        author: `Peni Handayani, S.Pd. (Guru Kelas V • G5)`,
+        note: `Dokumen jadwal lab dan jadwal perawatan tersedia, namun catatan tertulis pelaksanaan pendampingan, hasil pemantauan, dan tindak lanjut perbaikan belum terdokumentasi secara formal.`
+      },
+      'asp-rencana': {
+        category: `Aspek Praktik 1 • Persiapan`,
+        status: `Sebagian Terdukung`,
+        statusClass: `badge-warn`,
+        title: `Perencanaan Pembelajaran Digital`,
+        summary: `Kepala sekolah menegaskan guru menetapkan materi, model, dan metode terlebih dahulu baru memilih media di modul ajar. G4 memakai Word & Canva untuk modul ajar dan LKPD; G5 memakainya untuk menganalisis kebutuhan murid dan merancang asesmen; G6 memanfaatkannya untuk pemantapan materi.`,
+        quote: `Saya memanfaatkan teknologi digital untuk menyusun perangkat ajar seperti modul ajar/RPP dan LKPD menggunakan Microsoft Word atau Canva, serta mencari referensi materi dan contoh soal.`,
+        author: `Resa Nur Amelia, S.Pd. (Guru Kelas IV • G4)`,
+        note: `Karena observasi dilakukan saat mengajar di kelas, proses perencanaan sebelumnya tidak diamati langsung. Modul ajar kelas V tersedia di dokumentasi sebagai contoh perangkat ajar.`
+      },
+      'asp-media': {
+        category: `Aspek Praktik 2 • Kurasi Konten`,
+        status: `Terdukung`,
+        statusClass: `badge-green`,
+        title: `Pemanfaatan Sumber dan Media Digital`,
+        summary: `Guru memilih video animasi pendek, gambar ilustrasi, modul digital, dan kuis interaktif untuk mengonkretkan konsep abstrak, terutama pada materi yang masih awam bagi murid sekolah dasar (misalnya pengaruh gaya di Kelas IV dan peninggalan megalitikum/Kongres Pemuda di Kelas V).`,
+        quote: `Digunakan saat materi pembelajaran tentang hal yang masih awam di anak-anak, sehingga anak-anak bisa lebih mudah memahami materi pembelajaran.`,
+        author: `Annisa Fajrin Surya, S.Pd. (Guru Kelas VI • G6)`,
+        note: `Kualitas pemanfaatan diukur dari relevansinya dengan tujuan belajar dan kemudahan akses tanpa biaya langganan, bukan dari banyaknya aplikasi yang terpasang.`
+      },
+      'asp-laksana': {
+        category: `Aspek Praktik 3 • Aktivitas Kelas`,
+        status: `Terdukung`,
+        statusClass: `badge-green`,
+        title: `Pelaksanaan Pembelajaran di Kelas`,
+        summary: `Observasi di ketiga kelas memperlihatkan pemanfaatan nyata layar penampil (proyektor dan Smart TV) untuk video pembelajaran dan kuis interaktif. Penggunaan berlangsung selektif tidak pada setiap pertemuan, menyesuaikan jadwal lab dan alokasi perangkat.`,
+        quote: `Saat pelaksanaan di kelas, saya menggunakan laptop yang tersambung ke proyektor untuk memutar video pembelajaran dan sesekali mengajak murid maju mencoba kuis interaktif secara bergantian.`,
+        author: `Resa Nur Amelia, S.Pd. (Guru Kelas IV • G4)`,
+        note: `Prosedur sekolah mensyaratkan guru berkoordinasi dengan petugas laboratorium apabila ingin menggunakan Lab Komputer di luar jam pelajaran TIK.`
+      },
+      'asp-interaksi': {
+        category: `Aspek Praktik 4 • Komunikasi`,
+        status: `Belum Cukup Terverifikasi`,
+        statusClass: `badge-red`,
+        title: `Interaksi Guru dengan Murid`,
+        summary: `Di dalam kelas, media visual memantik diskusi dan tanya jawab lisan. Di luar kelas, G4 menggunakan grup WhatsApp kelas bersama orang tua. G5 menyebut potensi komunikasi dua arah dan umpan balik personal, tetapi interaksi digital dua arah langsung belum tergambar kuat di foto observasi.`,
+        quote: `Di dalam kelas, interaksi dibangun melalui diskusi dan tanya jawab interaktif berdasarkan tayangan visual; di luar jam pelajaran koordinasi tugas dilakukan melalui grup WhatsApp kelas bersama orang tua.`,
+        author: `Resa Nur Amelia, S.Pd. (Guru Kelas IV • G4)`,
+        note: `Ini merupakan salah satu area penguatan utama: teknologi saat ini lebih banyak berperan sebagai alat penyaji materi satu arah daripada saluran komunikasi dua arah yang terdokumentasi.`
+      },
+      'asp-asesmen': {
+        category: `Aspek Praktik 5 • Evaluasi & Tindak Lanjut`,
+        status: `Bervariasi • Umpan Balik Terbatas`,
+        statusClass: `badge-warn`,
+        title: `Asesmen Digital dan Umpan Balik`,
+        summary: `Asesmen digital tampak di Kelas IV (kuis Kahoot mengenai pengaruh gaya, serta Quizizz/Wordwall dalam wawancara) dan Kelas VI (post-test Google Form dengan rekap jawaban otomatis serta Wayground). Namun, pemberian umpan balik individual berbasis hasil digital belum dapat dipastikan.`,
+        quote: `Menggunakan Wayground yang di-share ke murid untuk dikerjakan atau dengan Google Form.`,
+        author: `Annisa Fajrin Surya, S.Pd. (Guru Kelas VI • G6)`,
+        note: `Asesmen digital perlu diarahkan tidak hanya untuk merekap skor otomatis, tetapi juga untuk mendiagnosis miskonsepsi dan memberi tindak lanjut belajar individual.`
+      }
+    };
+
+    const ECO_RINGS = {
+      'mikro': {
+        badge: `Lapisan Terdekat • Aktivitas Kelas`,
+        title: `Mikrosistem: Ruang Kelas IV, V, dan VI`,
+        desc: `Interaksi tatap muka guru dan murid yang dimediasi laptop, LCD proyektor, Smart TV, video YouTube, Kahoot, dan Google Form. Teknologi memperkaya visualisasi materi, namun pola interaksinya masih berpusat pada penyajian oleh guru dan umpan balik individual digital belum tampak kuat.`
+      },
+      'meso': {
+        badge: `Lapisan Penghubung • Relasi Sekolah`,
+        title: `Mesosistem: Koordinasi Guru, KS, Petugas & Orang Tua`,
+        desc: `Mencakup peminjaman proyektor bergantian, koordinasi dengan petugas lab/waka sarpras, pendampingan awal menghidupkan media, berbagi praktik baik antarguru (G4), serta komunikasi tugas rumah via grup WhatsApp kelas bersama orang tua.`
+      },
+      'ekso': {
+        badge: `Lapisan Kelembagaan • Tata Kelola Sarpras`,
+        title: `Eksosistem: Inventaris, Jadwal Lab & Perawatan`,
+        desc: `Keputusan manajemen sekolah atas 98 perangkat digital, jadwal prioritas Lab Komputer untuk mapel TIK, pembagian zona perawatan Senin/Selasa/Sabtu, serta penanganan 12 perangkat rusak. Keterbatasan pemerataan Smart TV dan PID berdampak langsung pada fleksibilitas guru di kelas.`
+      },
+      'makro': {
+        badge: `Lapisan Konteks Luas • Nilai & Kebijakan`,
+        title: `Makrosistem: Visi Islami, Kurikulum Merdeka & OECD/UNESCO`,
+        desc: `Visi SD Muhammadiyah Pringsewu menghasilkan generasi bertakwa, cerdas, kreatif, dan berwawasan global berdasarkan nilai Islam; penerapan Fase B (Kelas IV) dan Fase C (Kelas V–VI) Kurikulum Merdeka; serta rujukan konseptual ekosistem digital OECD (2023) dan UNESCO (2023).`
+      }
+    };
+
+    const DEVICE_INVENTORY = [
+      { name: `Laptop`, total: 31, good: 31, minor: 0, major: 0 },
+      { name: `LCD Proyektor`, total: 23, good: 13, minor: 4, major: 6 },
+      { name: `Jaringan Ruijie`, total: 18, good: 18, minor: 0, major: 0 },
+      { name: `Printer`, total: 11, good: 9, minor: 2, major: 0 },
+      { name: `Smart TV`, total: 6, good: 6, minor: 0, major: 0 },
+      { name: `PC Komputer`, total: 5, good: 5, minor: 0, major: 0 },
+      { name: `Smartboard (PID)`, total: 4, good: 4, minor: 0, major: 0 }
+    ];
+
+    const STUDENT_LEVELS = [
+      { level: `Kelas I`, students: 148, rombel: 6, focus: false },
+      { level: `Kelas II`, students: 127, rombel: 6, focus: false },
+      { level: `Kelas III`, students: 153, rombel: 6, focus: false },
+      { level: `Kelas IV*`, students: 115, rombel: 5, focus: true },
+      { level: `Kelas V*`, students: 122, rombel: 5, focus: true },
+      { level: `Kelas VI*`, students: 114, rombel: 4, focus: true }
+    ];
+
+    const CLASS_PROFILES = {
+      'g4': {
+        teacher: `Resa Nur Amelia, S.Pd. (G4)`,
+        phase: `Kelas IV • Akhir Fase B • 115 Murid (5 Rombel)`,
+        devices: `Laptop & smartphone pribadi, proyektor (LCD) bergantian, speaker aktif. Belum dapat memakai PID karena keterbatasan jumlah (4 unit untuk 32 rombel).`,
+        planning: `Menyusun modul ajar/RPP & LKPD di Microsoft Word dan Canva; mencari referensi soal melalui internet dan platform resmi.`,
+        execution: `Observasi IPAS memperlihatkan tayangan video YouTube dan kuis interaktif Kahoot mengenai pengaruh gaya terhadap benda.`,
+        assessment: `Menyebut Google Form, Quizizz, dan Wordwall untuk latihan; di kelas terlihat Kahoot. Komunikasi orang tua memakai WhatsApp kelas.`,
+        obstacle: `Koneksi Wi-Fi melambat karena posisi ruang kelas berada di lantai 3, jumlah proyektor terbatas (bergantian), serta waktu penyiapan media di tengah padatnya administrasi.`
+      },
+      'g5': {
+        teacher: `Peni Handayani, S.Pd. (G5)`,
+        phase: `Kelas V • Fase C • 122 Murid (5 Rombel)`,
+        devices: `Laptop dan LCD Proyektor sekolah (dinilai baik dan sangat mudah diakses).`,
+        planning: `Memanfaatkan teknologi untuk menganalisis kebutuhan murid, mencari referensi kurikulum, serta merancang modul ajar (tersedia perangkat ajar Bahasa Indonesia di dokumen) dan asesmen.`,
+        execution: `Observasi IPAS menunjukkan penyajian materi visual dan video menggunakan laptop dan proyektor tentang Kongres Pemuda Indonesia, situs prasejarah, dan megalitikum.`,
+        assessment: `Dalam wawancara menjelaskan otomatisasi tugas, percepatan koreksi, dan catatan perbaikan spesifik, namun bukti digitalnya belum muncul pada satu kali observasi.`,
+        obstacle: `Menyoroti beberapa alat yang mulai rusak di kelas lain dan menekankan perlunya pengecekan rutin, perawatan berkala, serta penggantian perangkat rusak.`
+      },
+      'g6': {
+        teacher: `Annisa Fajrin Surya, S.Pd. (G6)`,
+        phase: `Kelas VI • Fase C • 114 Murid (4 Rombel)`,
+        devices: `Smart TV (teramati di kelas) serta akses Lab Komputer (Smart TV dan laptop) di luar jadwal mata pelajaran TIK.`,
+        planning: `Menyatakan teknologi cukup sering dipakai untuk pemantapan materi pembelajaran, tanpa merinci aplikasi penyusunan modul ajar.`,
+        execution: `Observasi memperlihatkan penggunaan YouTube melalui Smart TV secara selektif (hanya beberapa pertemuan sesuai kebutuhan materi yang masih awam bagi murid).`,
+        assessment: `Terverifikasi dalam dokumentasi observasi berupa post-test Google Form beserta rekap jawaban dan ringkasan nilai otomatis; juga menyebut Wayground.`,
+        obstacle: `Keterbatasan waktu penggunaan ruang Lab Komputer (terikat jadwal TIK) dan belum meratanya Smart TV di seluruh ruang kelas.`
+      }
+    };
+
+    const TRIANGULATION_ROWS = [
+      {
+        focus: `Infrastruktur & Perangkat`,
+        group: `catatan`,
+        interview: `KS menjelaskan 90% baik & aturan lab; guru jelaskan akses bergantian dan kendala Wi-Fi.`,
+        observation: `Foto kelas IV, V, VI memperlihatkan proyektor, laptop, dan Smart TV dipakai mengajar.`,
+        documentation: `Inventaris 98 unit (86 baik, 6 RR, 6 RB), jadwal lab, jadwal perawatan Senin/Selasa/Sabtu.`,
+        statusLabel: `Terdukung dengan catatan`,
+        statusClass: `badge-warn`
+      },
+      {
+        focus: `Sumber & Media Digital`,
+        group: `terdukung`,
+        interview: `Guru menyebut YouTube, Canva, PPT, Ruang Murid, Quizizz, Wordwall, Wayground, Google Form.`,
+        observation: `YouTube, Kahoot, video IPAS, Smart TV, proyektor, dan Google Form tampak di kelas IV–VI.`,
+        documentation: `Tangkapan layar Ruang Murid, PowerPoint, dan modul ajar kelas V.`,
+        statusLabel: `Terdukung`,
+        statusClass: `badge-green`
+      },
+      {
+        focus: `Perencanaan Pembelajaran`,
+        group: `catatan`,
+        interview: `G4, G5, G6 menjelaskan persiapan materi, modul ajar/LKPD, dan penentuan media.`,
+        observation: `Observasi kelas tidak merekam proses perencanaan sebelum mengajar berlangsung.`,
+        documentation: `Tersedia modul ajar/RPP kelas V, namun bukan bukti lengkap perencanaan ketiga informan.`,
+        statusLabel: `Sebagian terdukung`,
+        statusClass: `badge-warn`
+      },
+      {
+        focus: `Pelaksanaan Pembelajaran`,
+        group: `terdukung`,
+        interview: `Guru menjelaskan pemakaian perangkat untuk menayangkan video, slide, dan kuis.`,
+        observation: `Foto observasi memperlihatkan praktik penyajian digital pada ketiga kelas.`,
+        documentation: `Foto observasi & dokumentasi media pembelajaran kelas IV, V, dan VI.`,
+        statusLabel: `Terdukung`,
+        statusClass: `badge-green`
+      },
+      {
+        focus: `Interaksi Guru–Murid`,
+        group: `catatan`,
+        interview: `G4 sebut tanya jawab & WA orang tua; G5 sebut komunikasi 2 arah & umpan balik personal.`,
+        observation: `Foto O-G6 memperlihatkan tayangan YouTube di Smart TV; interaksi 2 arah digital belum tampak.`,
+        documentation: `Belum ditemukan bukti dokumen interaksi digital dua arah dan umpan balik individual.`,
+        statusLabel: `Belum cukup terverifikasi`,
+        statusClass: `badge-red`
+      }
+    ];
+
+    const TRACKER_ITEMS = [
+      {
+        id: `t1`,
+        title: `Perbaikan 4 Proyektor Rusak Ringan & 6 Rusak Berat`,
+        sub: `Prioritas utama jadwal perawatan Senin/Selasa/Sabtu agar rasio layar kelas naik dari 71,9% menuju 100%.`
+      },
+      {
+        id: `t2`,
+        title: `Penguatan Akses Poin Wi-Fi di Lantai 3 & Zona Kelas`,
+        sub: `Mengatasi perlambatan koneksi 500 Mbps pada kelas lantai atas (temuan G4).`
+      },
+      {
+        id: `t3`,
+        title: `Pemerataan Smart TV / PID & Optimalisasi Jadwal Lab`,
+        sub: `Memperluas kesempatan pakai di luar jam mapel TIK bagi seluruh 32 rombel.`
+      },
+      {
+        id: `t4`,
+        title: `Pencatatan Formal Pendampingan & Pemantauan Teknis`,
+        sub: `Mendokumentasikan log bantuan teknis, laporan waka sarpras, dan tindak lanjut keluhan guru.`
+      },
+      {
+        id: `t5`,
+        title: `Integrasi Modul Ajar Digital Terdokumentasi`,
+        sub: `Menyelaraskan rancangan media dan asesmen digital di modul ajar sebelum pelaksanaan di kelas.`
+      },
+      {
+        id: `t6`,
+        title: `Penguatan Interaksi Dua Arah & Umpan Balik Individual`,
+        sub: `Mengembangkan tindak lanjut formatif dari hasil Google Form, Kahoot, Quizizz, atau Wayground.`
+      }
+    ];
+
+    /* ===== 2. STATE MANAGEMENT ===== */
+    let appState = {
+      guideKey: 'comp-infra',
+      ecoRing: 'mikro',
+      deviceFilter: 'all',
+      studentView: 'students',
+      classTab: 'g4',
+      triFilter: 'all',
+      sim: {
+        preset: 'baseline',
+        repairProj: 0,
+        addDisplay: 0,
+        wifiReach: 65,
+        aspectSync: 60
+      },
+      checkedIds: []
+    };
+
+    let devicesChartInstance = null;
+    let studentsChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    async function persistState() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.setAppState === 'function') {
+        try {
+          await window.notebookAppApi.setAppState(appState);
+        } catch (err) {
+          // Graceful fallback inside sandbox
+        }
+      }
+    }
+
+    /* ===== 3. NAVIGATION & SCROLL SPY ===== */
+    function navigateToSection(targetId) {
+      const target = document.getElementById(targetId);
+      if (target) {
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      const navKey = (targetId === 'triangulasi-card') ? 'dasbor' : targetId;
+      updateActiveNav(navKey);
+    }
+
+    function updateActiveNav(activeKey) {
+      const allBtns = document.querySelectorAll('[data-nav]');
+      allBtns.forEach(function (btn) {
+        if (btn.getAttribute('data-nav') === activeKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+    }
+
+    /* ===== 4. PANDUAN VISUAL INTERAKTIF ===== */
+    function selectGuideNode(key) {
+      if (!GUIDE_DATA[key]) return;
+      appState.guideKey = key;
+
+      const btns = document.querySelectorAll('[data-guide]');
+      btns.forEach(function (btn) {
+        if (btn.getAttribute('data-guide') === key) {
+          btn.classList.add('is-selected');
+        } else {
+          btn.classList.remove('is-selected');
+        }
+      });
+
+      const d = GUIDE_DATA[key];
+      const panel = document.getElementById('guide-inspector');
+      if (!panel) return;
+
+      panel.innerHTML = `
+        <div class="inspector-badge-row">
+          <span class="badge badge-navy">${d.category}</span>
+          <span class="badge ${d.statusClass}">${d.status}</span>
+        </div>
+        <h3 class="card-title" style="margin:0;">${d.title}</h3>
+        <p style="margin:0; font-size:0.9rem;">${d.summary}</p>
+        <div class="quote-box">
+          “${d.quote}”
+          <div class="quote-author">— ${d.author}</div>
+        </div>
+        <div style="font-size:0.82rem; color: var(--on-surface-variant);">
+          <strong>Catatan Lapangan:</strong> ${d.note}
+        </div>
+      `;
+      persistState();
+    }
+
+    function selectEcoRing(ringKey) {
+      if (!ECO_RINGS[ringKey]) return;
+      appState.ecoRing = ringKey;
+
+      const pills = document.querySelectorAll('[data-ring]');
+      pills.forEach(function (btn) {
+        if (btn.getAttribute('data-ring') === ringKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      ['mikro', 'meso', 'ekso', 'makro'].forEach(function (r) {
+        const g = document.getElementById('ring-' + r);
+        if (!g) return;
+        const circle = g.querySelector('circle');
+        if (!circle) return;
+        if (r === ringKey) {
+          circle.setAttribute('stroke-width', '4');
+          circle.setAttribute('stroke', getCssToken('--secondary'));
+        } else {
+          circle.setAttribute('stroke-width', '2');
+          circle.setAttribute('stroke', r === 'mikro' ? getCssToken('--on-primary') : getCssToken('--primary'));
+        }
+      });
+
+      const info = ECO_RINGS[ringKey];
+      const detail = document.getElementById('eco-ring-detail');
+      if (!detail) return;
+
+      detail.innerHTML = `
+        <div class="inspector-badge-row">
+          <span class="badge badge-orange">${info.badge}</span>
+        </div>
+        <h4 class="card-title" style="margin:0;">${info.title}</h4>
+        <p style="margin:0; font-size:0.88rem;">${info.desc}</p>
+      `;
+      persistState();
+    }
+
+    /* ===== 5. DASBOR STATISTIK (CHART.JS) ===== */
+    function renderDevicesChart() {
+      const canvas = document.getElementById('devicesChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const filter = appState.deviceFilter;
+      const labels = DEVICE_INVENTORY.map(function (d) { return d.name; });
+
+      const navy = getCssToken('--data-1');
+      const orange = getCssToken('--data-2');
+      const red = getCssToken('--error');
+      const green = getCssToken('--data-3');
+
+      let datasets = [];
+      if (filter === 'all') {
+        datasets = [
+          { label: `Baik (86)`, data: DEVICE_INVENTORY.map(function (d) { return d.good; }), backgroundColor: navy, borderRadius: 4 },
+          { label: `Rusak Ringan (6)`, data: DEVICE_INVENTORY.map(function (d) { return d.minor; }), backgroundColor: orange, borderRadius: 4 },
+          { label: `Rusak Berat (6)`, data: DEVICE_INVENTORY.map(function (d) { return d.major; }), backgroundColor: red, borderRadius: 4 }
+        ];
+      } else if (filter === 'good') {
+        datasets = [
+          { label: `Kondisi Baik (86 unit)`, data: DEVICE_INVENTORY.map(function (d) { return d.good; }), backgroundColor: green, borderRadius: 6 }
+        ];
+      } else {
+        datasets = [
+          { label: `Rusak Ringan (6 unit)`, data: DEVICE_INVENTORY.map(function (d) { return d.minor; }), backgroundColor: orange, borderRadius: 4 },
+          { label: `Rusak Berat (6 unit)`, data: DEVICE_INVENTORY.map(function (d) { return d.major; }), backgroundColor: red, borderRadius: 4 }
+        ];
+      }
+
+      if (devicesChartInstance) {
+        devicesChartInstance.destroy();
+      }
+
+      devicesChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: { labels: labels, datasets: datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { position: 'top', labels: { font: { family: 'Inter', size: 12, weight: '600' } } },
+            tooltip: { mode: 'index', intersect: false }
+          },
+          scales: {
+            x: { stacked: true, grid: { display: false }, ticks: { font: { family: 'Inter', size: 11 } } },
+            y: { stacked: true, beginAtZero: true, ticks: { stepSize: 5, font: { family: 'Inter', size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function setDeviceFilter(filter) {
+      appState.deviceFilter = filter;
+      document.querySelectorAll('[data-devfilter]').forEach(function (btn) {
+        if (btn.getAttribute('data-devfilter') === filter) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+      renderDevicesChart();
+      persistState();
+    }
+
+    function renderStudentsChart() {
+      const canvas = document.getElementById('studentsChart');
+      if (!canvas || typeof Chart === 'undefined') return;
+
+      const isRombel = appState.studentView === 'rombel';
+      const labels = STUDENT_LEVELS.map(function (s) { return s.level; });
+      const values = STUDENT_LEVELS.map(function (s) { return isRombel ? s.rombel : s.students; });
+
+      const navy = getCssToken('--data-context');
+      const orange = getCssToken('--data-2');
+      const colors = STUDENT_LEVELS.map(function (s) { return s.focus ? orange : navy; });
+
+      if (studentsChartInstance) {
+        studentsChartInstance.destroy();
+      }
+
+      studentsChartInstance = new Chart(canvas, {
+        type: 'bar',
+        data: {
+          labels: labels,
+          datasets: [{
+            label: isRombel ? `Jumlah Rombel (Total 32)` : `Jumlah Murid (Total 779)`,
+            data: values,
+            backgroundColor: colors,
+            borderRadius: 6
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                afterLabel: function (ctx) {
+                  return ctx.dataIndex >= 3 ? `Fokus Studi Kasus (Kelas Tinggi)` : `Konteks Sekolah`;
+                }
+              }
+            }
+          },
+          scales: {
+            x: { grid: { display: false }, ticks: { font: { family: 'Inter', size: 11, weight: '600' } } },
+            y: { beginAtZero: true, ticks: { font: { family: 'Inter', size: 11 } } }
+          }
+        }
+      });
+    }
+
+    function setStudentView(view) {
+      appState.studentView = view;
+      document.querySelectorAll('[data-stuview]').forEach(function (btn) {
+        if (btn.getAttribute('data-stuview') === view) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+      renderStudentsChart();
+      persistState();
+    }
+
+    function selectClassTab(clsKey) {
+      if (!CLASS_PROFILES[clsKey]) return;
+      appState.classTab = clsKey;
+
+      document.querySelectorAll('[data-cls]').forEach(function (btn) {
+        if (btn.getAttribute('data-cls') === clsKey) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const p = CLASS_PROFILES[clsKey];
+      const container = document.getElementById('class-practice-view');
+      if (!container) return;
+
+      container.innerHTML = `
+        <div class="inspector-badge-row" style="margin-bottom: var(--space-sm);">
+          <span class="badge badge-navy">${p.teacher}</span>
+          <span class="badge badge-orange">${p.phase}</span>
+        </div>
+        <div class="class-detail-grid">
+          <div class="mini-aspect-card">
+            <div class="mini-aspect-label">Perangkat &amp; Akses</div>
+            <p class="mini-aspect-body">${p.devices}</p>
+          </div>
+          <div class="mini-aspect-card">
+            <div class="mini-aspect-label">Perencanaan &amp; Kurasi</div>
+            <p class="mini-aspect-body">${p.planning}</p>
+          </div>
+          <div class="mini-aspect-card">
+            <div class="mini-aspect-label">Pelaksanaan Observasi</div>
+            <p class="mini-aspect-body">${p.execution}</p>
+          </div>
+          <div class="mini-aspect-card">
+            <div class="mini-aspect-label">Asesmen &amp; Kendala</div>
+            <p class="mini-aspect-body">${p.assessment} <strong>Kendala:</strong> ${p.obstacle}</p>
+          </div>
+        </div>
+      `;
+      persistState();
+    }
+
+    function filterTriangulation(group) {
+      appState.triFilter = group;
+      document.querySelectorAll('[data-trifilter]').forEach(function (btn) {
+        if (btn.getAttribute('data-trifilter') === group) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const tbody = document.getElementById('triangulation-tbody');
+      if (!tbody) return;
+
+      const rows = TRIANGULATION_ROWS.filter(function (row) {
+        return group === 'all' || row.group === group;
+      });
+
+      tbody.innerHTML = rows.map(function (r) {
+        return `
+          <tr>
+            <td><strong>${r.focus}</strong></td>
+            <td>${r.interview}</td>
+            <td>${r.observation}</td>
+            <td>${r.documentation}</td>
+            <td><span class="badge ${r.statusClass}">${r.statusLabel}</span></td>
+          </tr>
+        `;
+      }).join('');
+      persistState();
+    }
+
+    /* ===== 6. KALKULATOR SKENARIO & PELACAK ===== */
+    function clampInt(val, min, max) {
+      const n = parseInt(val, 10);
+      if (isNaN(n)) return min;
+      return Math.max(min, Math.min(max, n));
+    }
+
+    function syncProjFromSlider(val) {
+      const v = clampInt(val, 0, 10);
+      appState.sim.repairProj = v;
+      appState.sim.preset = 'custom';
+      const numEl = document.getElementById('input-repair-proj');
+      if (numEl) numEl.value = v;
+      updateSimulation();
+    }
+    function syncProjFromNumber(val) {
+      const v = clampInt(val, 0, 10);
+      appState.sim.repairProj = v;
+      appState.sim.preset = 'custom';
+      const sldEl = document.getElementById('slider-repair-proj');
+      if (sldEl) sldEl.value = v;
+      updateSimulation();
+    }
+
+    function syncDisplayFromSlider(val) {
+      const v = clampInt(val, 0, 16);
+      appState.sim.addDisplay = v;
+      appState.sim.preset = 'custom';
+      const numEl = document.getElementById('input-add-display');
+      if (numEl) numEl.value = v;
+      updateSimulation();
+    }
+    function syncDisplayFromNumber(val) {
+      const v = clampInt(val, 0, 16);
+      appState.sim.addDisplay = v;
+      appState.sim.preset = 'custom';
+      const sldEl = document.getElementById('slider-add-display');
+      if (sldEl) sldEl.value = v;
+      updateSimulation();
+    }
+
+    function syncWifiFromSlider(val) {
+      const v = clampInt(val, 50, 100);
+      appState.sim.wifiReach = v;
+      appState.sim.preset = 'custom';
+      const numEl = document.getElementById('input-wifi-reach');
+      if (numEl) numEl.value = v;
+      updateSimulation();
+    }
+    function syncWifiFromNumber(val) {
+      const v = clampInt(val, 50, 100);
+      appState.sim.wifiReach = v;
+      appState.sim.preset = 'custom';
+      const sldEl = document.getElementById('slider-wifi-reach');
+      if (sldEl) sldEl.value = v;
+      updateSimulation();
+    }
+
+    function syncAspectFromSlider(val) {
+      const v = clampInt(val, 40, 100);
+      appState.sim.aspectSync = v;
+      appState.sim.preset = 'custom';
+      const numEl = document.getElementById('input-aspect-sync');
+      if (numEl) numEl.value = v;
+      updateSimulation();
+    }
+    function syncAspectFromNumber(val) {
+      const v = clampInt(val, 40, 100);
+      appState.sim.aspectSync = v;
+      appState.sim.preset = 'custom';
+      const sldEl = document.getElementById('slider-aspect-sync');
+      if (sldEl) sldEl.value = v;
+      updateSimulation();
+    }
+
+    function applyScenarioPreset(presetName) {
+      const presets = {
+        'baseline': { repairProj: 0, addDisplay: 0, wifiReach: 65, aspectSync: 60 },
+        'repair': { repairProj: 10, addDisplay: 0, wifiReach: 75, aspectSync: 70 },
+        'highclass': { repairProj: 10, addDisplay: 6, wifiReach: 90, aspectSync: 85 },
+        'optimal': { repairProj: 10, addDisplay: 9, wifiReach: 100, aspectSync: 100 }
+      };
+      const p = presets[presetName];
+      if (!p) return;
+
+      appState.sim = {
+        preset: presetName,
+        repairProj: p.repairProj,
+        addDisplay: p.addDisplay,
+        wifiReach: p.wifiReach,
+        aspectSync: p.aspectSync
+      };
+      syncSimInputsToDom();
+      updateSimulation();
+    }
+
+    function syncSimInputsToDom() {
+      const pairs = [
+        ['slider-repair-proj', 'input-repair-proj', appState.sim.repairProj],
+        ['slider-add-display', 'input-add-display', appState.sim.addDisplay],
+        ['slider-wifi-reach', 'input-wifi-reach', appState.sim.wifiReach],
+        ['slider-aspect-sync', 'input-aspect-sync', appState.sim.aspectSync]
+      ];
+      pairs.forEach(function (pair) {
+        const s = document.getElementById(pair[0]);
+        const n = document.getElementById(pair[1]);
+        if (s) s.value = pair[2];
+        if (n) n.value = pair[2];
+      });
+    }
+
+    function updateSimulation() {
+      document.querySelectorAll('[data-preset]').forEach(function (btn) {
+        if (btn.getAttribute('data-preset') === appState.sim.preset) {
+          btn.classList.add('is-active');
+        } else {
+          btn.classList.remove('is-active');
+        }
+      });
+
+      const repaired = appState.sim.repairProj;
+      const added = appState.sim.addDisplay;
+      const wifi = appState.sim.wifiReach;
+      const aspect = appState.sim.aspectSync;
+
+      const totalDevices = 98 + added;
+      const goodDevices = 86 + repaired + added;
+      const goodPct = ((goodDevices / totalDevices) * 100);
+
+      const projGood = 13 + repaired;
+      const displayTotal = projGood + 6 + 4 + added; // 13+repaired proj + 6 Smart TV + 4 PID + added
+      const displayCoveragePct = Math.min(100, (displayTotal / 32) * 100);
+      const rombelGap = Math.max(0, 32 - displayTotal);
+
+      // Weighted index across 4 components (25% each)
+      const readinessIndex = Math.round(
+        (goodPct * 0.25) +
+        (displayCoveragePct * 0.25) +
+        (wifi * 0.25) +
+        (aspect * 0.25)
+      );
+
+      const scoreEl = document.getElementById('sim-readiness-score');
+      const fillEl = document.getElementById('sim-progress-fill');
+      const tierEl = document.getElementById('sim-tier-badge');
+      const kpiGood = document.getElementById('sim-kpi-good');
+      const kpiDisp = document.getElementById('sim-kpi-display');
+      const kpiProj = document.getElementById('sim-kpi-proj');
+      const kpiGap = document.getElementById('sim-kpi-gap');
+      const recEl = document.getElementById('sim-recommendation');
+
+      if (scoreEl) scoreEl.textContent = `${readinessIndex}%`;
+      if (fillEl) fillEl.style.width = `${readinessIndex}%`;
+
+      if (tierEl) {
+        if (readinessIndex >= 92) {
+          tierEl.textContent = `Ekosistem Terpadu & Berkelanjutan`;
+          tierEl.className = `badge badge-green`;
+        } else if (readinessIndex >= 80) {
+          tierEl.textContent = `Siap Berkembang Merata`;
+          tierEl.className = `badge badge-navy`;
+        } else {
+          tierEl.textContent = `Fondasi Terbentuk • Perlu Penguatan`;
+          tierEl.className = `badge badge-orange`;
+        }
+      }
+
+      if (kpiGood) kpiGood.textContent = `${goodDevices} / ${totalDevices} (${goodPct.toFixed(1).replace('.', ',')}%)`;
+      if (kpiDisp) kpiDisp.textContent = `${Math.min(32, displayTotal)} / 32 (${displayCoveragePct.toFixed(1).replace('.', ',')}%)`;
+      if (kpiProj) kpiProj.textContent = `${projGood} / 23 unit`;
+      if (kpiGap) kpiGap.textContent = rombelGap === 0 ? `0 rombel (100% tercukupi)` : `${rombelGap} rombel masih bergantian`;
+
+      if (recEl) {
+        if (repaired < 10) {
+          recEl.textContent = `Masih tersisa ${10 - repaired} proyektor bermasalah. Prioritaskan perbaikan melalui jadwal perawatan Senin/Selasa/Sabtu sebelum menambah perangkat baru.`;
+        } else if (rombelGap > 0) {
+          recEl.textContent = `Seluruh 23 proyektor sudah aktif! Untuk menutupi kekurangan ${rombelGap} rombel, lanjutkan pemerataan Smart TV/PID dan perluas akses poin Wi-Fi (saat ini ${wifi}%).`;
+        } else if (aspect < 90 || wifi < 95) {
+          recEl.textContent = `Sarana layar kelas sudah mencakup 32 rombel! Fokuskan tindak lanjut pada kestabilan Wi-Fi lantai 3 (${wifi}%) serta penguatan interaksi 2 arah dan umpan balik asesmen (${aspect}%).`;
+        } else {
+          recEl.textContent = `Kondisi ideal tercapai: 100% proyektor pulih, seluruh 32 rombel memiliki perangkat penampil, jaringan stabil, dan siklus 5 aspek pembelajaran guru terdokumentasi penuh.`;
+        }
+      }
+
+      persistState();
+    }
+
+    function renderTrackerList() {
+      const container = document.getElementById('tracker-list');
+      if (!container) return;
+
+      container.innerHTML = TRACKER_ITEMS.map(function (item) {
+        const isChecked = appState.checkedIds.indexOf(item.id) !== -1;
+        return `
+          <label class="tracker-item ${isChecked ? 'is-checked' : ''}" for="chk-${item.id}">
+            <input type="checkbox" id="chk-${item.id}" ${isChecked ? 'checked' : ''} onchange="toggleTrackerItem('${item.id}')">
+            <div>
+              <div class="tracker-title">${item.title}</div>
+              <div class="tracker-sub">${item.sub}</div>
+            </div>
+          </label>
+        `;
+      }).join('');
+
+      const count = appState.checkedIds.length;
+      const total = TRACKER_ITEMS.length;
+      const countBadge = document.getElementById('tracker-count-badge');
+      const statusBadge = document.getElementById('tracker-status-badge');
+
+      if (countBadge) countBadge.textContent = `${count} / ${total} Agenda Selesai`;
+      if (statusBadge) {
+        if (count === total) {
+          statusBadge.textContent = `Seluruh Agenda Tindak Lanjut Tercapai`;
+          statusBadge.className = `badge badge-green`;
+        } else if (count > 0) {
+          statusBadge.textContent = `Dalam Progres (${Math.round((count / total) * 100)}%)`;
+          statusBadge.className = `badge badge-navy`;
+        } else {
+          statusBadge.textContent = `Belum Dimulai • Tandai untuk Melacak`;
+          statusBadge.className = `badge badge-orange`;
+        }
+      }
+    }
+
+    function toggleTrackerItem(id) {
+      const idx = appState.checkedIds.indexOf(id);
+      if (idx === -1) {
+        appState.checkedIds.push(id);
+      } else {
+        appState.checkedIds.splice(idx, 1);
+      }
+      renderTrackerList();
+      persistState();
+    }
+
+    function exportSummaryCsv() {
+      const repaired = appState.sim.repairProj;
+      const added = appState.sim.addDisplay;
+      const totalDevices = 98 + added;
+      const goodDevices = 86 + repaired + added;
+      const displayTotal = 13 + repaired + 6 + 4 + added;
+      const coverage = Math.min(100, (displayTotal / 32) * 100).toFixed(1);
+
+      const lines = [
+        `Parameter,Nilai Simulasi`,
+        `Sekolah,SD Muhammadiyah Pringsewu`,
+        `Perbaikan Proyektor Rusak,${repaired} dari 10 unit`,
+        `Penambahan Smart TV/PID,${added} unit`,
+        `Total Perangkat Kondisi Baik,${goodDevices} dari ${totalDevices}`,
+        `Cakupan Layar Penampil 32 Rombel,${coverage}%`,
+        `Jangkauan Wi-Fi Ruang Kelas,${appState.sim.wifiReach}%`,
+        `Konsistensi 5 Aspek Guru,${appState.sim.aspectSync}%`,
+        `Agenda Tindak Lanjut Selesai,${appState.checkedIds.length} dari ${TRACKER_ITEMS.length}`
+      ];
+      const csvContent = lines.join('\n');
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.triggerFileDownload === 'function') {
+        window.notebookAppApi.triggerFileDownload({
+          content: csvContent,
+          contentType: 'text/csv',
+          encoding: 'UTF-8',
+          filename: 'simulasi_ekosistem_digital_sdmp.csv'
+        });
+      }
+      const fb = document.getElementById('action-feedback');
+      if (fb) fb.textContent = `Ringkasan skenario & pelacak berhasil diekspor ke berkas CSV.`;
+    }
+
+    function resetTrackerAndSim(btn) {
+      if (!btn) return;
+      if (btn.dataset.armed !== 'true') {
+        btn.dataset.armed = 'true';
+        btn.innerHTML = `<span>Klik lagi untuk konfirmasi atur ulang</span>`;
+        const fb = document.getElementById('action-feedback');
+        if (fb) fb.textContent = `Konfirmasi: klik tombol Atur Ulang sekali lagi untuk kembali ke kondisi awal.`;
+        return;
+      }
+
+      btn.dataset.armed = 'false';
+      btn.innerHTML = `<i data-lucide="rotate-ccw" aria-hidden="true"></i><span>Atur Ulang Simulasi &amp; Pelacak</span>`;
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      appState.checkedIds = [];
+      applyScenarioPreset('baseline');
+      renderTrackerList();
+      persistState();
+
+      const fb = document.getElementById('action-feedback');
+      if (fb) fb.textContent = `Simulasi dan pelacak telah dikembalikan ke kondisi awal penelitian (Baseline).`;
+    }
+
+    /* ===== 7. INITIALIZATION ===== */
+    async function initApp() {
+      if (window.notebookAppApi && typeof window.notebookAppApi.getAppState === 'function') {
+        try {
+          const saved = await window.notebookAppApi.getAppState();
+          if (saved && typeof saved === 'object') {
+            if (saved.guideKey && GUIDE_DATA[saved.guideKey]) appState.guideKey = saved.guideKey;
+            if (saved.ecoRing && ECO_RINGS[saved.ecoRing]) appState.ecoRing = saved.ecoRing;
+            if (saved.deviceFilter) appState.deviceFilter = saved.deviceFilter;
+            if (saved.studentView) appState.studentView = saved.studentView;
+            if (saved.classTab && CLASS_PROFILES[saved.classTab]) appState.classTab = saved.classTab;
+            if (saved.triFilter) appState.triFilter = saved.triFilter;
+            if (saved.sim && typeof saved.sim === 'object') {
+              appState.sim = Object.assign(appState.sim, saved.sim);
+            }
+            if (Array.isArray(saved.checkedIds)) {
+              appState.checkedIds = saved.checkedIds;
+            }
+          }
+        } catch (err) {
+          // Proceed with default state
+        }
+      }
+
+      if (window.lucide && typeof window.lucide.createIcons === 'function') {
+        window.lucide.createIcons();
+      }
+
+      selectGuideNode(appState.guideKey);
+      selectEcoRing(appState.ecoRing);
+      setDeviceFilter(appState.deviceFilter);
+      setStudentView(appState.studentView);
+      selectClassTab(appState.classTab);
+      filterTriangulation(appState.triFilter);
+      syncSimInputsToDom();
+      updateSimulation();
+      renderTrackerList();
+
+      // Scroll-spy for bottom menu and desktop header nav
+      const sectionIds = ['beranda', 'panduan', 'dasbor', 'simulasi'];
+      if (typeof IntersectionObserver !== 'undefined') {
+        const observer = new IntersectionObserver(function (entries) {
+          entries.forEach(function (entry) {
+            if (entry.isIntersecting) {
+              updateActiveNav(entry.target.id);
+            }
+          });
+        }, { rootMargin: '-30% 0px -55% 0px', threshold: 0.05 });
+
+        sectionIds.forEach(function (id) {
+          const el = document.getElementById(id);
+          if (el) observer.observe(el);
+        });
+      }
+
+      if (window.notebookAppApi && typeof window.notebookAppApi.notifyAppReady === 'function') {
+        window.notebookAppApi.notifyAppReady();
+      }
+    }
+
+    document.addEventListener('DOMContentLoaded', function () {
+      initApp();
+    });
+  </script>
+</body>
+</html>
