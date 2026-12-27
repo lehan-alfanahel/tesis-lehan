@@ -309,13 +309,17 @@
     .hero-eyebrow {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: 6px;
   background: var(--secondary);
   color: var(--on-secondary);
   font-size: var(--label-size);
   font-weight: 700;
   padding: 4px 12px;
-  border-radius: 16px;
+
+  /* Paksa sudut menjadi rounded square */
+  border-radius: 14px !important;
+
   margin-bottom: var(--space-sm);
 }
 
